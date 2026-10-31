@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Workout Tracker</title>
+  <rect width="512" height="512" fill="#0e2436"/>
+  <g fill="#5A9ED0">
+    <polygon points="88,171 121,171 143,285 171,191 199,191 227,285 249,171 282,171 246,341 213,341 185,250 157,341 124,341"/>
+    <polygon points="298,171 424,171 424,203 378,203 378,341 344,341 344,203 298,203"/>
+  </g>
+</svg>

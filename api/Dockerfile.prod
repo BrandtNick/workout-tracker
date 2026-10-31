@@ -1,0 +1,10 @@
+FROM node:24-alpine
+ENV NODE_ENV=production
+WORKDIR /app
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile --production && yarn cache clean
+COPY --chown=node:node src ./src
+COPY --chown=node:node scripts ./scripts
+USER node
+EXPOSE 3001
+CMD ["node", "src/index.js"]

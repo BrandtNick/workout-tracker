@@ -1,0 +1,59 @@
+{
+  "id": "/",
+  "name": "Workout Tracker",
+  "short_name": "Workouts",
+  "description": "Your workouts, weight and daily training streak.",
+  "lang": "en",
+  "start_url": "/#/workouts",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0e2436",
+  "theme_color": "#0e2436",
+  "categories": [
+    "health",
+    "fitness"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Start workout",
+      "url": "/#/workouts/new",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "My templates",
+      "url": "/#/templates",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

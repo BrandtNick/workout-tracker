@@ -1,0 +1,37 @@
+name: workout-tracker
+services:
+  client:
+    build: ./client
+    ports:
+      - '${CLIENT_PORT:-3100}:3000'
+    volumes:
+      - ./client:/app
+      - client_modules:/app/node_modules
+    depends_on:
+      - api
+  api:
+    build: ./api
+    environment:
+      MONGO_URL: mongodb://mongodb:27017
+      DATABASE_NAME: workout_tracker
+      SESSION_SECRET: ${SESSION_SECRET:-workout-tracker-local-development-secret-change-in-production}
+      TZ: Europe/Stockholm
+    volumes:
+      - ./api:/app
+      - api_modules:/app/node_modules
+    depends_on:
+      mongodb:
+        condition: service_healthy
+  mongodb:
+    image: mongo:6.0
+    volumes:
+      - dbdata:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.runCommand({ping:1}).ok']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  dbdata:
+  client_modules:
+  api_modules:
